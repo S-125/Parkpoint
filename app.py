@@ -51,7 +51,7 @@ def home():
         
         user = User.query.filter_by(email=email).first()
 
-        if user and user.password == password:
+        if user and bcrypt.check_password_hash(user.password, password):
             login_user(user)
             session['user_type'] = 'user'
             return redirect(url_for('user_bp.user_dashboard'))
